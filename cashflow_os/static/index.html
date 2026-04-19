@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cash Flow OS — Mockup</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121932;
+      --panel-2: #18213f;
+      --soft: #202b52;
+      --line: rgba(255,255,255,0.08);
+      --text: #edf2ff;
+      --muted: #9fb0d9;
+      --accent: #71a7ff;
+      --accent-2: #65e0c7;
+      --warn: #ffcd6b;
+      --danger: #ff7e8a;
+      --ok: #7be495;
+      --shadow: 0 18px 60px rgba(0,0,0,0.35);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(113,167,255,0.18), transparent 25%),
+        radial-gradient(circle at top right, rgba(101,224,199,0.12), transparent 20%),
+        linear-gradient(180deg, #09101d 0%, #0b1020 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr 360px;
+      min-height: 100vh;
+    }
+
+    .sidebar, .rightbar {
+      background: rgba(10, 15, 31, 0.7);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid var(--line);
+    }
+
+    .rightbar {
+      border-right: none;
+      border-left: 1px solid var(--line);
+    }
+
+    .sidebar {
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #08111f;
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+      padding: 0 10px;
+      margin-bottom: 4px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .nav a.active {
+      background: linear-gradient(180deg, rgba(113,167,255,0.15), rgba(113,167,255,0.08));
+      border-color: rgba(113,167,255,0.22);
+    }
+
+    .nav a span:last-child {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .domain-card {
+      margin-top: auto;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(24,33,63,0.95), rgba(18,25,50,0.92));
+      padding: 16px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .domain-card h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    .domain-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(123, 228, 149, 0.12);
+      color: var(--ok);
+      border: 1px solid rgba(123, 228, 149, 0.2);
+    }
+
+    .main {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .title h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.5px;
+    }
+
+    .title p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ghost {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111d;
+      box-shadow: 0 10px 30px rgba(113,167,255,0.25);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(18,25,50,0.92), rgba(14,20,41,0.92));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-left {
+      padding: 22px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(113,167,255,0.22), transparent 60%);
+      pointer-events: none;
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .balance {
+      display: flex;
+      align-items: end;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .balance .amount {
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -1.8px;
+    }
+
+    .trend {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(123,228,149,0.12);
+      color: var(--ok);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(123,228,149,0.2);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .metric {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      margin-top: 6px;
+    }
+
+    .hero-right {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pipeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .stage .num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(113,167,255,0.24), rgba(101,224,199,0.22));
+      color: var(--text);
+    }
+
+    .stage h4, .section-title {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .stage p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .chart {
+      height: 250px;
+      position: relative;
+      border-radius: 18px;
+      background:
+        linear-gradient(to top, rgba(255,255,255,0.04) 1px, transparent 1px) 0 0 / 100% 25%,
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px) 0 0 / 14.28% 100%,
+        linear-gradient(180deg, rgba(113,167,255,0.06), rgba(101,224,199,0.02));
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .chart svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      margin-right: 8px;
+      vertical-align: middle;
+      background: currentColor;
+    }
+
+    .alerts {
+      display: grid;
+      gap: 12px;
+    }
+
+    .alert {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .alert strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .alert.warn { border-color: rgba(255,205,107,0.2); }
+    .alert.danger { border-color: rgba(255,126,138,0.2); }
+    .alert.ok { border-color: rgba(123,228,149,0.2); }
+
+    .alert.warn strong { color: var(--warn); }
+    .alert.danger strong { color: var(--danger); }
+    .alert.ok strong { color: var(--ok); }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .table th, .table td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pos { color: var(--ok); font-weight: 700; }
+    .neg { color: var(--danger); font-weight: 700; }
+
+    .rightbar {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .box {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(18,25,50,0.88), rgba(14,20,41,0.92));
+      box-shadow: var(--shadow);
+    }
+
+    .dropzone {
+      border: 1.5px dashed rgba(113,167,255,0.35);
+      border-radius: 18px;
+      padding: 18px;
+      background: rgba(113,167,255,0.05);
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+    }
+
+    .json {
+      background: #0a1122;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #cdd9ff;
+      line-height: 1.7;
+      font-size: 12px;
+      overflow: auto;
+      margin-top: 12px;
+    }
+
+    .quality {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quality .q {
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .quality strong { display: block; color: var(--text); margin-top: 4px; }
+
+    @media (max-width: 1280px) {
+      .app {
+        grid-template-columns: 240px 1fr;
+      }
+      .rightbar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .hero, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .main { padding: 18px; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">CF</div>
+        <div>
+          <h1>Cash Flow OS</h1>
+          <p>Industrial liquidity intelligence</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-title">Navegación</div>
+        <a class="active" href="#"><span>Dashboard ejecutivo</span><span>01</span></a>
+        <a href="#"><span>Pipeline por dominios</span><span>02</span></a>
+        <a href="#"><span>Escenarios & simulación</span><span>03</span></a>
+        <a href="#"><span>Entradas canónicas CFEntry</span><span>04</span></a>
+        <a href="#"><span>Alertas & acciones</span><span>05</span></a>
+        <a href="#"><span>Adaptadores por cliente</span><span>06</span></a>
+      </nav>
+
+      <div class="domain-card">
+        <h3>Framework 5 dominios</h3>
+        <div class="domain-row"><span>D1 · Ingesta</span><span class="badge" style="color:var(--ok)">Healthy</span></div>
+        <div class="domain-row"><span>D2 · Normalización</span><span class="badge" style="color:var(--accent-2); border-color:var(--accent-2)">LLM Hybrid</span></div>
+        <div class="domain-row"><span>D3 · Motor</span><span class="badge" style="color:var(--ok)">Stable</span></div>
+        <div class="domain-row"><span>D4 · Inteligencia</span><span class="badge" style="color:var(--warn); border-color:var(--warn)">3 Alerts</span></div>
+        <div class="domain-row"><span>D5 · Visualización</span><span class="badge" style="color:var(--text)">Live</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <h2>Dashboard de cash flow industrial</h2>
+          <p>Overlay operativo sobre ERP/CSV/email con ejecución híbrida: código determinista + prompts LLM.</p>
+        </div>
+        <div class="actions">
+          <button class="ghost">Exportar escenario</button>
+          <button class="ghost">Ver prompt activo</button>
+          <button class="primary" id="btn-poc">Procesar PoC (D2)</button>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div class="card hero-left">
+          <div>
+            <div class="mini-label">Cash position actual</div>
+            <div class="balance">
+              <div class="amount">€ 2.48M</div>
+              <div class="trend">+8.4% vs mes anterior</div>
+            </div>
+            <p class="muted" style="max-width: 620px; margin-top: 12px;">
+              Proyección consolidada a 90 días a partir de facturas, contratos, órdenes y eventos operativos normalizados al modelo universal <strong>CFEntry</strong>.
+            </p>
+          </div>
+          <div class="hero-grid">
+            <div class="metric">
+              <div class="mini-label">Runway</div>
+              <strong>73 días</strong>
+            </div>
+            <div class="metric">
+              <div class="mini-label">Cobros pendientes</div>
+              <strong>€ 940k</strong>
+            </div>
+            <div class="metric">
+              <div class="mini-label">Pagos críticos</div>
+              <strong>€ 610k</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hero-right">
+          <div class="panel-head">
+            <h3 class="section-title">Pipeline del framework</h3>
+            <span class="muted">Live orchestration</span>
+          </div>
+          <div class="pipeline">
+            <div class="stage">
+              <div class="num">1</div>
+              <div>
+                <h4>Ingesta</h4>
+                <p>CSV, email, OCR, webhook y ERP export</p>
+              </div>
+              <span class="badge">184 eventos</span>
+            </div>
+            <div class="stage">
+              <div class="num">2</div>
+              <div>
+                <h4>Normalización</h4>
+                <p>Mapeo al contrato canónico CFEntry</p>
+              </div>
+              <span class="badge">92% auto</span>
+            </div>
+            <div class="stage">
+              <div class="num">3</div>
+              <div>
+                <h4>Motor</h4>
+                <p>Forecast, gaps y sensibilidad</p>
+              </div>
+              <span class="badge">90 días</span>
+            </div>
+            <div class="stage">
+              <div class="num">4</div>
+              <div>
+                <h4>Inteligencia</h4>
+                <p>Riesgo, anomalías y recomendaciones</p>
+              </div>
+              <span class="badge" style="color:var(--warn); border-color:var(--warn)">3 alertas</span>
+            </div>
+            <div class="stage">
+              <div class="num">5</div>
+              <div>
+                <h4>Visualización</h4>
+                <p>Decisión ejecutiva y drill-down</p>
+              </div>
+              <span class="badge" style="color:var(--text)">Ready</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="section-title">Proyección de liquidez</h3>
+              <div class="muted">Base vs estrés proveedores vs aceleración de cobros</div>
+            </div>
+            <button class="ghost">Editar supuestos</button>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 800 260" preserveAspectRatio="none" aria-label="Gráfico mockup de cash flow">
+              <defs>
+                <linearGradient id="fill1" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(113,167,255,0.35)" />
+                  <stop offset="100%" stop-color="rgba(113,167,255,0.02)" />
+                </linearGradient>
+              </defs>
+              <path d="M0,170 C70,160 100,140 140,145 C190,150 220,180 280,170 C340,160 360,120 420,125 C490,131 520,160 570,152 C630,142 680,86 740,100 C765,106 785,112 800,118 L800,260 L0,260 Z" fill="url(#fill1)"></path>
+              <path d="M0,170 C70,160 100,140 140,145 C190,150 220,180 280,170 C340,160 360,120 420,125 C490,131 520,160 570,152 C630,142 680,86 740,100 C765,106 785,112 800,118" fill="none" stroke="#8cb6ff" stroke-width="4" stroke-linecap="round"></path>
+              <path d="M0,190 C65,194 110,188 150,182 C205,174 250,210 310,205 C362,201 398,190 450,184 C510,177 560,200 610,210 C675,223 730,219 800,212" fill="none" stroke="#ffd27d" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round"></path>
+              <path d="M0,166 C72,162 118,152 155,147 C205,142 255,151 305,144 C355,137 405,126 454,122 C511,118 563,116 612,110 C665,104 730,82 800,70" fill="none" stroke="#72e2c8" stroke-width="3.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="legend">
+            <span style="color:#8cb6ff">Escenario base</span>
+            <span style="color:#ffd27d">Estrés proveedores</span>
+            <span style="color:#72e2c8">Cobro acelerado</span>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="section-title">Alertas accionables</h3>
+              <div class="muted">Explicables y trazables al evento origen</div>
+            </div>
+          </div>
+          <div class="alerts">
+            <div class="alert warn">
+              <strong>Riesgo de tensión en 18 días</strong>
+              Retraso probable de cobro del cliente Atlas por €180k. Recomendada priorización de seguimiento comercial.
+            </div>
+            <div class="alert danger">
+              <strong>Concentración de pagos a proveedor crítico</strong>
+              Tres salidas agregadas en la misma semana por €240k. Evalúa reprogramación parcial o confirming.
+            </div>
+            <div class="alert ok">
+              <strong>Palanca positiva detectada</strong>
+              Un descuento del 2% por pronto pago en energía mejora el escenario neto a 30 días en €26k.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="section-title">Entradas normalizadas recientes</h3>
+            <div class="muted">Todas las industrias convergen a un mismo contrato canónico</div>
+          </div>
+          <button class="ghost">Ver adaptadores</button>
+        </div>
+        <table class="table" id="entries-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Counterpart</th>
+              <th>Categoría</th>
+              <th>Dirección</th>
+              <th>Importe</th>
+              <th>Fuente</th>
+              <th>Ejecución</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026-04-18</td>
+              <td>Atlas Manufacturing</td>
+              <td>Accounts Receivable</td>
+              <td>Inflow</td>
+              <td class="pos">+ €180,000</td>
+              <td>Email + PDF invoice</td>
+              <td>LLM prompt</td>
+            </tr>
+            <tr>
+              <td>2026-04-19</td>
+              <td>Delta Energy</td>
+              <td>Utilities</td>
+              <td>Outflow</td>
+              <td class="neg">- €42,500</td>
+              <td>CSV export ERP</td>
+              <td>Python port</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <aside class="rightbar">
+      <section class="box">
+        <div class="panel-head" style="margin-bottom: 6px;">
+          <h3 class="section-title">Nueva entrada de PoC</h3>
+          <span class="badge" style="color:var(--text)">Low-friction</span>
+        </div>
+        <p class="muted">Pega un texto desestructurado (email, notas) y ejecútalo a través del Domain 2 para generar el CFEntry.</p>
+        <textarea id="poc-input" class="json" style="width: 100%; height: 100px; resize: vertical; border: 1.5px dashed rgba(113,167,255,0.35); font-family: inherit;" placeholder='Hi finance, please log invoice INV-AT-2081 from Atlas Manufacturing for 180,000 euros. Paid 2026-04-18.'></textarea>
+        
+        <div class="chips">
+          <div class="chip">Manufactura</div>
+          <div class="chip">Agroindustria</div>
+          <div class="chip">Logística</div>
+          <div class="chip">Fintech ops</div>
+        </div>
+      </section>
+
+      <section class="box">
+        <div class="panel-head" style="margin-bottom: 6px;">
+          <h3 class="section-title">Contrato universal · CFEntry</h3>
+          <span class="muted">D2 output</span>
+        </div>
+        <div class="json" id="poc-output">{
+  "waiting": "Press 'Procesar PoC' to run."
+}</div>
+      </section>
+
+      <section class="box">
+        <div class="panel-head" style="margin-bottom: 6px;">
+          <h3 class="section-title">Selección de ejecución</h3>
+          <span class="muted">Code as Prompt</span>
+        </div>
+        <p class="muted">La misma capacidad de dominio existe en dos representaciones.</p>
+        <div class="quality">
+          <div class="q" id="exec-quality">Calidad de input<strong>Ambigua</strong></div>
+          <div class="q" id="exec-route">Ruta elegida<strong>LLM agent</strong></div>
+        </div>
+        <div class="quality">
+          <div class="q">Puerto<strong>NormalizerPort</strong></div>
+          <div class="q">Prompt<strong>normalizer_v1.md</strong></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script>
+    document.getElementById('btn-poc').addEventListener('click', async () => {
+      const input = document.getElementById('poc-input').value || document.getElementById('poc-input').placeholder;
+      const response = await fetch('/api/normalize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: input })
+      });
+      const result = await response.json();
+      
+      // Actualizar UI
+      document.getElementById('poc-output').textContent = JSON.stringify(result, null, 2);
+      
+      const tbody = document.querySelector('#entries-table tbody');
+      const tr = document.createElement('tr');
+      const sign = result.direction === 'inflow' ? '+' : '-';
+      const colorClass = result.direction === 'inflow' ? 'pos' : 'neg';
+      
+      tr.innerHTML = `
+        <td>${result.date}</td>
+        <td>${result.counterpart}</td>
+        <td>${result.category}</td>
+        <td>${result.direction}</td>
+        <td class="${colorClass}">${sign} €${result.amount.toLocaleString()}</td>
+        <td>${result.source_type}</td>
+        <td>${result.execution_mode}</td>
+      `;
+      tbody.prepend(tr);
+
+      // Update indicators based on execution mode
+      if (result.execution_mode === 'llm_prompt') {
+        document.getElementById('exec-quality').innerHTML = `Calidad de input<strong>Ambigua / Raw</strong>`;
+        document.getElementById('exec-route').innerHTML = `Ruta elegida<strong>LLM Agent</strong>`;
+      } else {
+        document.getElementById('exec-quality').innerHTML = `Calidad de input<strong>Estructurada</strong>`;
+        document.getElementById('exec-route').innerHTML = `Ruta elegida<strong>Python Port</strong>`;
+      }
+    });
+  </script>
+</body>
+</html>
